@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meisa Faurizka - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Quicksand:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Quicksand', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .animate-fade-in {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-pulse-soft {
+      animation: pulse-soft 2s ease-in-out infinite;
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 182, 193, 0.3);
+    }
+    
+    .photo-upload-area {
+      border: 2px dashed #f4a7b9;
+      transition: all 0.3s ease;
+    }
+    
+    .photo-upload-area:hover {
+      border-color: #e91e63;
+      background: rgba(244, 167, 185, 0.1);
+    }
+    
+    .portfolio-item {
+      transition: all 0.3s ease;
+    }
+    
+    .portfolio-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .skill-bar {
+      transition: width 1s ease-out;
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f4a7b9, #e91e63);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .section-divider {
+      background: linear-gradient(90deg, transparent, #f4a7b9, transparent);
+      height: 1px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 50%, #fff0f3 100%);"><!-- Floating Decorations -->
+   <div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute top-20 left-10 w-20 h-20 rounded-full bg-pink-200 opacity-30 animate-float"></div>
+    <div class="absolute top-40 right-20 w-16 h-16 rounded-full bg-pink-300 opacity-20 animate-float" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-40 left-1/4 w-24 h-24 rounded-full bg-pink-100 opacity-40 animate-float" style="animation-delay: 0.5s;"></div>
+    <div class="absolute bottom-20 right-1/3 w-12 h-12 rounded-full bg-pink-200 opacity-30 animate-float" style="animation-delay: 1.5s;"></div>
+   </div><!-- Header / Navigation -->
+   <header class="fixed top-0 left-0 right-0 z-50 glass-card">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white font-display font-bold text-lg">
+        M
+       </div>
+       <div>
+        <h1 id="site-name" class="font-display font-bold text-xl text-pink-800">Meisa Faurizka</h1>
+        <p id="tagline" class="text-xs text-pink-500">Artist &amp; Creator</p>
+       </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-pink-700 hover:text-pink-900 font-medium transition-colors">Home</a> <a href="#about" class="nav-link text-pink-700 hover:text-pink-900 font-medium transition-colors">About</a> <a href="#skills" class="nav-link text-pink-700 hover:text-pink-900 font-medium transition-colors">Skills</a> <a href="#portfolio" class="nav-link text-pink-700 hover:text-pink-900 font-medium transition-colors">Portfolio</a> <a href="#contact" class="nav-link text-pink-700 hover:text-pink-900 font-medium transition-colors">Contact</a>
+      </nav><button id="mobile-menu-btn" class="md:hidden p-2 text-pink-700">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <nav id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-pink-200 pt-4">
+      <div class="flex flex-col gap-4"><a href="#home" class="text-pink-700 hover:text-pink-900 font-medium">Home</a> <a href="#about" class="text-pink-700 hover:text-pink-900 font-medium">About</a> <a href="#skills" class="text-pink-700 hover:text-pink-900 font-medium">Skills</a> <a href="#portfolio" class="text-pink-700 hover:text-pink-900 font-medium">Portfolio</a> <a href="#contact" class="text-pink-700 hover:text-pink-900 font-medium">Contact</a>
+      </div>
+     </nav>
+    </div>
+   </header><!-- Hero / Home Section -->
+   <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="animate-fade-in"><!-- Profile Photo Upload -->
+      <div class="mb-8 relative inline-block">
+       <div id="profile-photo-container" class="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white shadow-xl mx-auto relative">
+        <div id="profile-placeholder" class="w-full h-full photo-upload-area rounded-full flex flex-col items-center justify-center cursor-pointer bg-pink-50">
+         <svg class="w-12 h-12 text-pink-400 mb-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+         </svg><span class="text-pink-500 text-sm font-medium">Tambah Foto</span> <span class="text-pink-400 text-xs">Klik di sini</span>
+        </div><img id="profile-photo" class="w-full h-full object-cover hidden" alt="Meisa Faurizka">
+       </div><input type="file" id="profile-photo-input" accept="image/*" class="hidden"> <button id="change-photo-btn" class="hidden absolute bottom-2 right-2 w-10 h-10 bg-pink-500 hover:bg-pink-600 text-white rounded-full shadow-lg transition-colors flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg></button>
+      </div>
+      <h2 class="font-display text-4xl md:text-6xl font-bold text-pink-800 mb-4">Meisa Faurizka</h2>
+      <p id="role-text" class="text-xl md:text-2xl text-pink-600 mb-6 font-medium">✨ Pelukis &amp; Seniman Visual ✨</p>
+      <div class="glass-card rounded-2xl p-6 md:p-8 max-w-2xl mx-auto mb-8">
+       <p id="greeting-text" class="text-pink-700 text-lg md:text-xl leading-relaxed">Hallo there! 👋 Nama saya Meisa, bisa dipanggil <span class="font-bold text-pink-800">Mei</span> atau <span class="font-bold text-pink-800">Issa</span> yaa~ Selamat datang di web saya! Salam kenal 💕</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="#portfolio" class="px-8 py-3 bg-gradient-to-r from-pink-500 to-pink-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105"> 🎨 Lihat Portfolio </a> <a href="#contact" class="px-8 py-3 bg-white text-pink-600 font-semibold rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 border-2 border-pink-200"> 💌 Hubungi Saya </a>
+      </div>
+     </div>
+     <div class="mt-12 animate-bounce"><a href="#about" class="text-pink-400 hover:text-pink-600 transition-colors">
+       <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+       </svg></a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+     <div class="text-center mb-12 animate-fade-in">
+      <h2 id="about-title" class="font-display text-3xl md:text-4xl font-bold text-pink-800 mb-4">Tentang Saya</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-pink-600 mx-auto rounded-full"></div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="glass-card rounded-3xl p-8 animate-fade-in stagger-1">
+       <div class="flex items-center gap-3 mb-4"><span class="text-3xl">👩‍🎨</span>
+        <h3 class="font-display text-xl font-bold text-pink-800">Profil</h3>
+       </div>
+       <p class="text-pink-700 leading-relaxed">Saya anak ke-3 dari 3 bersaudara, lahir di <span class="font-semibold">Subang, 20 April 2008</span>. Saat ini saya duduk di bangku <span class="font-semibold">SMAN 1 Subang kelas XII</span>. Hobi saya yaitu melukis dan bernyanyi 🎤🎨</p>
+      </div>
+      <div class="glass-card rounded-3xl p-8 animate-fade-in stagger-2">
+       <div class="flex items-center gap-3 mb-4"><span class="text-3xl">🎯</span>
+        <h3 class="font-display text-xl font-bold text-pink-800">Minat &amp; Tujuan</h3>
+       </div>
+       <p class="text-pink-700 leading-relaxed">Saya sangat antusias mengeksplorasi potensi diri dalam bidang <span class="font-semibold">seni visual</span>. Tujuan saya saat ini adalah mendobrak batas kemampuan diri, keluar dari zona nyaman, dan konsisten menciptakan karya yang bermanfaat bagi orang lain 💪✨</p>
+      </div>
+      <div class="md:col-span-2 glass-card rounded-3xl p-8 animate-fade-in stagger-3">
+       <div class="flex items-center gap-3 mb-4"><span class="text-3xl">⭐</span>
+        <h3 class="font-display text-xl font-bold text-pink-800">Keunggulan</h3>
+       </div>
+       <div class="flex flex-wrap gap-3"><span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full font-medium">🎨 Melukis</span> <span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full font-medium">✏️ Sketsa</span> <span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full font-medium">🎤 Bernyanyi</span> <span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full font-medium">💡 Kreativitas</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-20 px-6 bg-gradient-to-b from-transparent via-pink-50 to-transparent">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-pink-800 mb-4">Keahlian</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-pink-600 mx-auto rounded-full"></div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Hard Skills -->
+      <div class="glass-card rounded-3xl p-8">
+       <div class="flex items-center gap-3 mb-6"><span class="text-3xl">🛠️</span>
+        <h3 class="font-display text-xl font-bold text-pink-800">Hard Skills</h3>
+       </div>
+       <div class="space-y-5">
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-pink-700 font-medium">Melukis</span> <span class="text-pink-500">90%</span>
+         </div>
+         <div class="h-3 bg-pink-100 rounded-full overflow-hidden">
+          <div class="skill-bar h-full bg-gradient-to-r from-pink-400 to-pink-600 rounded-full" style="width: 90%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-pink-700 font-medium">Sketsa</span> <span class="text-pink-500">85%</span>
+         </div>
+         <div class="h-3 bg-pink-100 rounded-full overflow-hidden">
+          <div class="skill-bar h-full bg-gradient-to-r from-pink-400 to-pink-600 rounded-full" style="width: 85%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-pink-700 font-medium">Ilustrasi Digital</span> <span class="text-pink-500">75%</span>
+         </div>
+         <div class="h-3 bg-pink-100 rounded-full overflow-hidden">
+          <div class="skill-bar h-full bg-gradient-to-r from-pink-400 to-pink-600 rounded-full" style="width: 75%"></div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Soft Skills -->
+      <div class="glass-card rounded-3xl p-8">
+       <div class="flex items-center gap-3 mb-6"><span class="text-3xl">💝</span>
+        <h3 class="font-display text-xl font-bold text-pink-800">Soft Skills</h3>
+       </div>
+       <div class="grid grid-cols-2 gap-4">
+        <div class="bg-pink-50 rounded-2xl p-4 text-center hover:bg-pink-100 transition-colors"><span class="text-3xl mb-2 block">💬</span> <span class="text-pink-700 font-medium text-sm">Komunikasi</span>
+        </div>
+        <div class="bg-pink-50 rounded-2xl p-4 text-center hover:bg-pink-100 transition-colors"><span class="text-3xl mb-2 block">🤝</span> <span class="text-pink-700 font-medium text-sm">Kerja Tim</span>
+        </div>
+        <div class="bg-pink-50 rounded-2xl p-4 text-center hover:bg-pink-100 transition-colors"><span class="text-3xl mb-2 block">💡</span> <span class="text-pink-700 font-medium text-sm">Kreativitas</span>
+        </div>
+        <div class="bg-pink-50 rounded-2xl p-4 text-center hover:bg-pink-100 transition-colors"><span class="text-3xl mb-2 block">⏰</span> <span class="text-pink-700 font-medium text-sm">Manajemen Waktu</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Portfolio Section -->
+   <section id="portfolio" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-pink-800 mb-4">Portfolio</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-pink-600 mx-auto rounded-full"></div>
+      <p class="text-pink-600 mt-4">Klik untuk menambahkan karya baru ✨</p>
+     </div>
+     <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Add New Portfolio Item -->
+      <div id="add-portfolio-btn" class="portfolio-item glass-card rounded-2xl overflow-hidden cursor-pointer group min-h-[300px] flex flex-col items-center justify-center border-2 border-dashed border-pink-300 hover:border-pink-500 transition-colors">
+       <div class="text-center p-8">
+        <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-pink-200 transition-colors">
+         <svg class="w-8 h-8 text-pink-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+         </svg>
+        </div>
+        <h3 class="font-display font-bold text-pink-700 mb-2">Tambah Karya Baru</h3>
+        <p class="text-pink-500 text-sm">Klik untuk mengunggah</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-6 bg-gradient-to-b from-transparent via-pink-50 to-transparent">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-pink-800 mb-4">Hubungi Saya</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-pink-600 mx-auto rounded-full"></div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Contact Info -->
+      <div class="space-y-4"><a href="mailto:ilychilnope@gmail.com" class="glass-card rounded-2xl p-6 flex items-center gap-4 hover:shadow-lg transition-all group">
+        <div class="w-14 h-14 bg-pink-100 rounded-full flex items-center justify-center group-hover:bg-pink-200 transition-colors"><span class="text-2xl">📧</span>
+        </div>
+        <div>
+         <h4 class="font-bold text-pink-800">Email</h4>
+         <p id="contact-email" class="text-pink-600">ilychilnope@gmail.com</p>
+        </div></a> <a href="https://wa.me/6283181416114" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-4 hover:shadow-lg transition-all group">
+        <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center group-hover:bg-green-200 transition-colors"><span class="text-2xl">💬</span>
+        </div>
+        <div>
+         <h4 class="font-bold text-pink-800">WhatsApp</h4>
+         <p id="contact-whatsapp" class="text-pink-600">083181416114</p>
+        </div></a> <a href="https://www.instagram.com/yo.ourmine" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-4 hover:shadow-lg transition-all group">
+        <div class="w-14 h-14 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full flex items-center justify-center group-hover:from-purple-200 group-hover:to-pink-200 transition-colors"><span class="text-2xl">📸</span>
+        </div>
+        <div>
+         <h4 class="font-bold text-pink-800">Instagram</h4>
+         <p class="text-pink-600">@yo.ourmine</p>
+        </div></a>
+      </div><!-- Contact Form -->
+      <div class="glass-card rounded-3xl p-8">
+       <h3 class="font-display text-xl font-bold text-pink-800 mb-6">Kirim Pesan 💌</h3>
+       <form id="contact-form" class="space-y-4">
+        <div><label for="name" class="block text-pink-700 font-medium mb-2">Nama</label> <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none transition-colors bg-white/50" placeholder="Nama kamu">
+        </div>
+        <div><label for="message" class="block text-pink-700 font-medium mb-2">Pesan</label> <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none transition-colors bg-white/50 resize-none" placeholder="Tulis pesan kamu di sini..."></textarea>
+        </div><button type="submit" class="w-full py-3 bg-gradient-to-r from-pink-500 to-pink-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all hover:scale-[1.02]"> Kirim Pesan 🚀 </button>
+       </form>
+       <p id="form-message" class="hidden mt-4 text-center text-pink-600 font-medium"></p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-pink-800 text-white py-12 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="flex items-center justify-center gap-3 mb-6">
+      <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center font-display font-bold text-xl">
+       M
+      </div><span class="font-display text-2xl font-bold">Meisa Faurizka</span>
+     </div>
+     <div class="flex justify-center gap-6 mb-8"><a href="https://www.instagram.com/yo.ourmine" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center jus
